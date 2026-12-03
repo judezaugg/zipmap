@@ -487,8 +487,9 @@ async function start() {
   $('loading').classList.add('done');
 
   const fromLink = location.hash.slice(1);
-  if (fromLink === 'demo') setTimeout(() => showMany(), 900); else if (zips.has(fromLink)) setTimeout(() => showZip(fromLink), 900);
-  else $('zip').focus();
+  // A plain link (no zip after the #) opens on the three-zip demo view, so the demo is one click away from nothing.
+  if (zips.has(fromLink)) setTimeout(() => showZip(fromLink), 900);
+  else setTimeout(() => showMany().then((ok) => { if (!ok) $('zip').focus(); }), 900);
 }
 start();
 
